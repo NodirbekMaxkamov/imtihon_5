@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f4; margin: 0; padding: 0; }
+        .container { max-width: 800px; margin: 50px auto; padding: 20px; background: white; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        .car-card { border: 1px solid #ddd; border-radius: 10px; padding: 15px; margin: 10px 0; display: flex; align-items: center; }
+        .car-card img { width: 150px; height: 100px; object-fit: cover; margin-right: 20px; }
+        .car-card div { flex-grow: 1; }
+        .car-card button { background-color: #dc3545; color: white; border: none; padding: 5px 10px; border-radius: 5px; cursor: pointer; }
+        .car-card button:hover { background-color: #c82333; }
+        a { display: block; text-align: center; margin-top: 20px; text-decoration: none; color: #007bff; }
+        a:hover { color: #0056b3; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Your Cart</h2>
+        <div id="cart-items"></div>
+        <a href="index.html">Back to Home</a>
+    </div>
+    <script>
+        const API_URL = 'http://localhost:4000/api';
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+        function renderCart() {
+            const container = document.getElementById('cart-items');
+            container.innerHTML = '';
+            cart.forEach(car => {
+                const card = document.createElement('div');
+                card.classList.add('car-card');
+                card.innerHTML = `
+                    <img src="${car.image}" alt="${car.model}">
+                    <div>
+                        <h3>${car.model}</h3>
+                        <p>${car.price}</p>
+                        <button onclick="removeFromCart(${car.id})">Remove</button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function removeFromCart(id) {
+            cart = cart.filter(c => c.id !== id);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            renderCart();
+        }
+
+        renderCart();
+    </script>
+</body>
+</html>

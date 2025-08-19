@@ -1,0 +1,15 @@
+{
+  "name": "car-sales-frontend",
+  "version": "1.0.0",
+  "description": "Frontend for car sales website",
+  "main": "index.html",
+  "scripts": {
+    "start": "live-server --port=3000"
+  },
+  "keywords": ["car-sales", "frontend"],
+  "author": "Your Name",
+  "license": "ISC",
+  "devDependencies": {
+    "live-server": "^1.2.2"
+  }
+}
